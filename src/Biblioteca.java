@@ -21,7 +21,7 @@ public class Biblioteca {
                 livroEncontrado.adicionarExemplares(livro.getQuantidadeTotal());
 
             } else {
-                // Excessão para ISBN cadastrado, mas dados divergindo.
+                // Exceção para ISBN cadastrado, mas dados divergindo.
                 throw new IllegalArgumentException("Dados não coincidem.");
             }
         }
@@ -29,6 +29,10 @@ public class Biblioteca {
         else {
             livros.add(livro);
         }
+    }
+
+    public ArrayList<Livro> listarLivros() {
+        return new ArrayList<>(livros);
     }
 
     public ArrayList<Livro> buscarLivroPorTitulo(String titulo) {
@@ -79,6 +83,10 @@ public class Biblioteca {
             throw new IllegalArgumentException("CPF já cadastrado.");
         }
         leitores.add(leitor);
+    }
+
+    public ArrayList<Leitor> listarLeitores() {
+        return new ArrayList<>(leitores);
     }
 
     public Emprestimo realizarEmprestimo(Leitor leitor, Livro livro) {

@@ -105,6 +105,16 @@ public class Livro {
         this.quantidadeTotal = quantidadeTotal;
     }
 
+    @Override
+    public String toString() {
+        return "Título: " + titulo +
+                " | Autor: " + autor +
+                " | ISBN: " + isbn +
+                " | Ano: " + anoPublicacao +
+                " | Total: " + quantidadeTotal +
+                " | Disponíveis: " + quantidadeDisponivel;
+    }
+
 }
 
 

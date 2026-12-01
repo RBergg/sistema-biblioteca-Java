@@ -39,6 +39,8 @@ public class Leitor {
     private void setCpfLeitor(String cpfLeitor) {
         if (cpfLeitor == null || cpfLeitor.isBlank()) {
             throw new IllegalArgumentException("CPF vazio");
+        } else if (!cpfLeitor.matches("[0-9]{11}")) {
+            throw new IllegalArgumentException("Insira um cpf válido.");
         }
         this.cpfLeitor = cpfLeitor;
     }
@@ -55,5 +57,13 @@ public class Leitor {
             throw new IllegalArgumentException("Endereço vazio");
         }
         this.enderecoLeitor = enderecoLeitor;
+    }
+
+    @Override
+    public String toString() {
+        return "Nome: " + nomeLeitor +
+                " | CPF: " + cpfLeitor +
+                " | Telefone: " + telefoneLeitor +
+                " | Endereço: " + enderecoLeitor;
     }
 }
